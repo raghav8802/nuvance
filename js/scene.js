@@ -104,8 +104,17 @@ function hero() {
     grd.addColorStop(0, "#ffe7a3"); grd.addColorStop(.6, "#d9a640"); grd.addColorStop(1, "#9c6b14");
     x.fillStyle = grd; x.beginPath(); x.arc(128, 128, 128, 0, Math.PI * 2); x.fill();
     x.strokeStyle = "rgba(120,80,10,.55)"; x.lineWidth = 10; x.beginPath(); x.arc(128, 128, 104, 0, Math.PI * 2); x.stroke();
-    x.fillStyle = "rgba(110,70,5,.85)"; x.font = "bold 130px Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("₹", 128, 138);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    // Draw the ₹ sign as strokes so it never depends on a font having the glyph
+    x.strokeStyle = "rgba(110,70,5,.88)"; x.lineWidth = 15; x.lineCap = "round"; x.lineJoin = "round";
+    x.beginPath();
+    x.moveTo(84, 74); x.lineTo(172, 74);                 // top bar
+    x.moveTo(84, 106); x.lineTo(172, 106);               // middle bar
+    x.moveTo(104, 74); x.bezierCurveTo(168, 74, 168, 138, 104, 138); x.lineTo(86, 138); // bowl
+    x.moveTo(104, 138); x.lineTo(164, 194);              // leg
+    x.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; // cylinder caps map UVs sideways; turn the sign upright
+    return t;
   })();
   const coinGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.06, 48);
   const edge = new THREE.MeshStandardMaterial({ color: 0xc8922c, metalness: 1, roughness: 0.3 });

@@ -159,7 +159,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .hero__stage { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 600px; justify-self: center; }
 .hero__stage canvas { width: 100% !important; height: 100% !important; cursor: grab; touch-action: pan-y; }
 .hero__stage canvas:active { cursor: grabbing; }
-.hero__stage.no-webgl { background: url("../assets/favicon.svg") center / 55% no-repeat; }
+.hero__stage.no-webgl { background: url("/favicon.svg") center / 55% no-repeat; }
+.hero__stage.no-webgl .stage-hint { display: none; }
 .stage-hint { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); opacity: .7; }
 .float-chip {
   position: absolute; display: flex; flex-direction: column; padding: 12px 16px; border-radius: 16px;
@@ -239,7 +240,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .svc p { margin-top: 10px; color: var(--muted); font-size: .95rem; transform: translateZ(18px); }
 .svc__n { position: absolute; top: 20px; right: 24px; font-family: var(--display); font-weight: 800; font-size: 2.6rem; color: var(--line); line-height: 1; }
 .svc--global .svc__ic { background: linear-gradient(135deg, var(--wine-2), var(--wine)); box-shadow: 0 10px 24px -10px rgba(139, 21, 56, .8); }
-@keyframes cardIn { from { opacity: 0; transform: translateY(26px) rotateX(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes cardIn { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: none; } }
 
 /* ---------- Global ---------- */
 .global__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
@@ -389,6 +390,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .chips--wrap .chip { font-size: .82rem; padding: 7px 13px; }
 .form-msg { font-size: .9rem; font-weight: 600; color: var(--accent); min-height: 1.4em; }
+.form-msg.is-ok { color: #1f9d55; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact__form { position: relative; }
+.btn[disabled] { opacity: .65; pointer-events: none; }
 .field.is-invalid input { border-color: #d33; }
 @media (max-width: 920px) { .contact__grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
@@ -406,17 +411,28 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .footer__base { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 22px; font-size: .82rem; }
 
 /* ---------- FAB ---------- */
-.fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 12px 30px -8px rgba(37, 211, 102, .7); transition: transform .3s var(--ease); }
+.fab { position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 12px 30px -8px rgba(37, 211, 102, .7); transition: transform .3s var(--ease); }
 .fab:hover { transform: scale(1.08) rotate(-6deg); }
 .fab svg { width: 28px; height: 28px; stroke-width: 2; }
 .fab::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: ping 2.4s infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* Uses the `translate` property (not `transform`) so hover transforms on the same elements still work.
+   Only hidden when JS is running, so content is never stuck invisible. */
+.js .reveal { opacity: 0; translate: 0 30px; transition: opacity .9s var(--ease), translate .9s var(--ease), transform .4s var(--ease), box-shadow .4s, background .3s, border-color .3s; }
+.js .reveal.is-in { opacity: 1; translate: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; translate: none; }
+}
+
+/* ---------- Fixes: logo contrast in dark mode, small-screen eyebrow ---------- */
+:root[data-theme="dark"] .nav .brand__mark path:first-child { fill: #d9dce5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav .brand__mark path:first-child { fill: #d9dce5; } }
+@media (max-width: 520px) {
+  .eyebrow { letter-spacing: .14em; font-size: .7rem; }
+  .eyebrow i { margin: 0 .25em; }
+  .hero__stage { max-width: 360px; }
 }

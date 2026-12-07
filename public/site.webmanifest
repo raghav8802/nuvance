@@ -1,0 +1,13 @@
+{
+  "name": "Nuvance and Co",
+  "short_name": "Nuvance",
+  "description": "Accounting, Taxation & Advisory",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#13224a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

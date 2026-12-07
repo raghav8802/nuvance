@@ -64,11 +64,9 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------- Theme ---------------- */
+  // Initial theme is set by an inline script in <head> to avoid a flash.
   const root = document.documentElement;
-  let stored = null;
-  try { stored = localStorage.getItem("nv-theme"); } catch (e) {}
-  const sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = stored || (sysDark ? "dark" : "light");
+  if (!root.dataset.theme) root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   $("#themeToggle").addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("nv-theme", root.dataset.theme); } catch (e) {}
@@ -83,11 +81,15 @@
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  burger.addEventListener("click", () => {
+  const closeMenu = () => { links.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); };
+  burger.addEventListener("click", (e) => {
+    e.stopPropagation();
     const open = links.classList.toggle("is-open");
     burger.setAttribute("aria-expanded", open);
   });
-  $$("a", links).forEach(a => a.addEventListener("click", () => { links.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }));
+  $$("a", links).forEach(a => a.addEventListener("click", closeMenu));
+  document.addEventListener("click", (e) => { if (!links.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
   const sectionObs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -161,17 +163,48 @@
     c.classList.toggle("is-active"); c.setAttribute("aria-pressed", c.classList.contains("is-active"));
   }));
 
-  $("#contactForm").addEventListener("submit", e => {
+  /* Sends to the Vercel function at /api/contact. If it is not configured
+     (or the site runs without it), falls back to opening the visitor's email app. */
+  const form = $("#contactForm"), msg = $("#formMsg"), submitBtn = $("#formSubmit");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const f = e.target, msg = $("#formMsg");
+    const f = form.elements;
     let ok = true;
     ["name", "email"].forEach(n => {
-      const el = f.elements[n], bad = !el.value.trim() || (n === "email" && !/^\S+@\S+\.\S+$/.test(el.value));
+      const el = f[n], bad = !el.value.trim() || (n === "email" && !/^\S+@\S+\.\S+$/.test(el.value.trim()));
       el.closest(".field").classList.toggle("is-invalid", bad); if (bad) ok = false;
     });
+    msg.classList.remove("is-ok");
     if (!ok) { msg.textContent = "Please add your name and a valid email."; return; }
-    const picks = $$("#interestChips .chip.is-active").map(c => c.textContent).join(", ") || "General enquiry";
-    const body = `Name: ${f.elements.name.value}\nCompany: ${f.elements.company.value}\nEmail: ${f.elements.email.value}\nPhone: ${f.elements.phone.value}\nInterested in: ${picks}\n\n${f.elements.message.value}`;
+
+    const data = {
+      name: f.name.value.trim(), company: f.company.value.trim(), email: f.email.value.trim(),
+      phone: f.phone.value.trim(), message: f.message.value.trim(), website: f.website.value,
+      interests: $$("#interestChips .chip.is-active").map(c => c.textContent)
+    };
+    submitBtn.disabled = true; msg.textContent = "Sending…";
+
+    let res = null;
+    try {
+      res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    } catch (err) { /* network error: fall back below */ }
+    submitBtn.disabled = false;
+
+    if (res && res.ok) {
+      form.reset();
+      $$("#interestChips .chip").forEach(c => { c.classList.remove("is-active"); c.setAttribute("aria-pressed", "false"); });
+      msg.classList.add("is-ok");
+      msg.textContent = "Thank you. Your enquiry has been sent and our team will get back to you shortly.";
+      return;
+    }
+    if (res && res.status === 400) {
+      const body = await res.json().catch(() => ({}));
+      msg.textContent = body.error || "Please check the form and try again.";
+      return;
+    }
+    // Not configured / unavailable: open the visitor's email app instead.
+    const picks = data.interests.join(", ") || "General enquiry";
+    const body = `Name: ${data.name}\nCompany: ${data.company}\nEmail: ${data.email}\nPhone: ${data.phone}\nInterested in: ${picks}\n\n${data.message}`;
     location.href = `mailto:team@nuvance.in?subject=${encodeURIComponent("Enquiry: " + picks)}&body=${encodeURIComponent(body)}`;
     msg.textContent = "Your email app should open with this enquiry. If it doesn't, write to team@nuvance.in or call +91 87509 41855.";
   });

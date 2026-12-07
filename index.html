@@ -6,20 +6,47 @@
   <title>Nuvance and Co | Accounting, Taxation & Advisory</title>
   <meta name="description" content="Nuvance and Co — CA-led accounting, taxation and advisory services in India and across the globe. Bookkeeping, GST, income tax, payroll, US GAAP / IFRS reporting, cross-border tax and transfer pricing.">
   <meta name="theme-color" content="#13224a">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nuvance and Co">
   <meta property="og:title" content="Nuvance and Co | Accounting · Taxation · Advisory">
-  <meta property="og:description" content="Your trusted partner for accounting & taxation services — India, Global, end-to-end solutions.">
-  <meta property="og:image" content="assets/nuvance-flyer.jpg">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:description" content="Your trusted partner for accounting & taxation services. India, global, end-to-end solutions.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Set theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = localStorage.getItem("nv-theme"); } catch (e) {}
+      d.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="importmap">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
     {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
+      "@context": "https://schema.org",
+      "@type": "AccountingService",
+      "name": "Nuvance and Co",
+      "slogan": "Expertise. Compliance. Growth.",
+      "description": "CA-led accounting, taxation and advisory services in India and across the globe.",
+      "telephone": "+91-8750941855",
+      "email": "team@nuvance.in",
+      "areaServed": ["IN", "Worldwide"],
+      "knowsAbout": ["Bookkeeping", "GST", "Income Tax", "Payroll", "US GAAP", "IFRS", "Transfer Pricing", "Cross-Border Tax"]
     }
   </script>
 </head>
@@ -321,6 +348,7 @@
         </div>
 
         <form class="contact__form reveal" id="contactForm" novalidate>
+          <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="form-row">
             <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
             <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
@@ -333,7 +361,7 @@
             <div class="chips chips--wrap" id="interestChips"></div>
           </div>
           <label class="field"><span>Message</span><textarea name="message" rows="4" placeholder="Tell us briefly about your requirement"></textarea></label>
-          <button class="btn btn--primary btn--block" type="submit">Send enquiry <svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          <button class="btn btn--primary btn--block" type="submit" id="formSubmit">Send enquiry <svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
           <p class="form-msg" id="formMsg" role="status"></p>
         </form>
       </div>
@@ -369,7 +397,7 @@
     <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
   </a>
 
-  <script src="js/app.js" defer></script>
-  <script type="module" src="js/scene.js"></script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/scene.js"></script>
 </body>
 </html>
