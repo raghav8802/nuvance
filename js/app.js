@@ -222,8 +222,8 @@
   $("[data-book-close]", book).addEventListener("click", () => book.close());
   // Click on the dim backdrop closes the dialog
   book.addEventListener("click", (e) => { if (e.target === book) book.close(); });
-  // WhatsApp opens the chat directly; close the dialog behind it
-  $(".book__opt--wa", book).addEventListener("click", () => setTimeout(() => book.close(), 300));
+  // Picking a WhatsApp number opens that chat; close the dialog behind it
+  $$('[data-step="wa"] a', book).forEach(a => a.addEventListener("click", () => setTimeout(() => book.close(), 300)));
 
   /* ---------------- WhatsApp button: choose a number ---------------- */
   const waFab = $("#waFab"), waMenu = $("#waMenu");

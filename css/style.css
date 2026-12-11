@@ -496,3 +496,6 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .wa-menu__item:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .wa-menu__item svg { width: 20px; height: 20px; flex: none; }
 .wa-menu__item b { font-family: var(--display); font-size: 1rem; }
+
+/* Elements toggled with the hidden attribute must stay hidden even when a component sets display */
+[hidden] { display: none !important; }
