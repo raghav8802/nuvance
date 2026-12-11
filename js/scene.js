@@ -1,6 +1,7 @@
 /* Nuvance and Co — 3D scenes (Three.js) */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { MARK_SIZE, MARK_DARK, MARK_WINE } from "./logo-geometry.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -48,7 +49,7 @@ function dragControl(el) {
 }
 
 /* =========================================================
-   HERO — extruded 3D "N" logo, orbit rings, floating coins
+   HERO — extruded 3D Nuvance mark, orbit rings, floating coins
    ========================================================= */
 function hero() {
   const canvas = document.getElementById("heroCanvas");
@@ -60,25 +61,31 @@ function hero() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 5, 6); scene.add(key);
-  const rim = new THREE.PointLight(0xff3d7f, 30, 20); rim.position.set(-3, -2, 3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.25); key.position.set(4, 5, 6); scene.add(key);
+  const rim = new THREE.PointLight(0xff3d7f, 9, 20); rim.position.set(-3, -2, 3); scene.add(rim);
 
   const logo = new THREE.Group();
   scene.add(logo);
 
-  // Logo silhouette (matches the flyer mark): dark left stroke + diagonal, wine right stroke
-  const sx = (x, y) => new THREE.Vector2(x + y * 0.42, y); // italic shear
-  const shape = (pts) => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => { const v = sx(x, y); i ? s.lineTo(v.x, v.y) : s.moveTo(v.x, v.y); }); s.closePath(); return s; };
-  const darkShape = shape([[-1.25, -1.2], [-0.62, -1.2], [-0.62, 0.32], [0.3, -0.62], [0.3, 0.12], [-0.42, 1.2], [-1.25, 1.2]]);
-  const wineShape = shape([[0.42, -1.2], [1.08, -1.2], [1.08, 1.2], [0.42, 1.2], [0.42, 0.0]]);
-  const extrude = { depth: 0.55, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 6, curveSegments: 4 };
+  // Logo mark (the Nuvance ribbon): dark brushed-metal piece + wine piece, from the logo artwork
+  const S = 3.1 / MARK_SIZE.w; // logo px -> scene units
+  const shape = (pts) => {
+    const s = new THREE.Shape();
+    pts.forEach(([x, y], i) => {
+      const vx = (x - MARK_SIZE.w / 2) * S, vy = -(y - MARK_SIZE.h / 2) * S; // centre + flip y
+      i ? s.lineTo(vx, vy) : s.moveTo(vx, vy);
+    });
+    s.closePath(); return s;
+  };
+  const extrude = { depth: 0.42, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 5, curveSegments: 4 };
 
-  const darkMat = new THREE.MeshPhysicalMaterial({ color: 0x2a2d36, metalness: 0.85, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
-  const wineMat = new THREE.MeshPhysicalMaterial({ color: 0x9b1a44, metalness: 0.55, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, sheen: 0.4, sheenColor: new THREE.Color(0xff6b9d) });
+  // Tuned to the sign: dark brushed metal + plum, with restrained reflections so colours stay true
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x2b2729, metalness: 0.75, roughness: 0.42, envMapIntensity: 0.22 });
+  const wineMat = new THREE.MeshStandardMaterial({ color: 0x7a2f50, metalness: 0.3, roughness: 0.45, envMapIntensity: 0.3 });
 
-  const g1 = new THREE.ExtrudeGeometry(darkShape, extrude); g1.translate(-0.15, 0, -0.275);
-  const g2 = new THREE.ExtrudeGeometry(wineShape, extrude); g2.translate(-0.15, 0, -0.275);
+  const g1 = new THREE.ExtrudeGeometry(shape(MARK_DARK), extrude); g1.translate(0, 0, -0.21);
+  const g2 = new THREE.ExtrudeGeometry(shape(MARK_WINE), extrude); g2.translate(0, 0, -0.21);
   const m1 = new THREE.Mesh(g1, darkMat), m2 = new THREE.Mesh(g2, wineMat);
   logo.add(m1, m2);
 
@@ -147,7 +154,7 @@ function hero() {
   const applyTheme = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     pMat.color.set(dark ? 0xff7aa6 : 0x8b1538);
-    darkMat.color.set(dark ? 0x4a4f5e : 0x2a2d36);
+    darkMat.color.set(dark ? 0x3a363c : 0x2b2729);
     barMat.color.set(dark ? 0x3d5bbd : 0x1d3270);
   };
   applyTheme(); addEventListener("themechange", applyTheme);

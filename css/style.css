@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 h1, h2, h3, h4 { font-family: var(--display); color: var(--heading); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
 p { margin: 0; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.brand__mark, .brand__mark * { stroke: none; }
+.nv-logo, .nv-logo * { stroke: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 .container { width: min(1200px, 100% - 32px); margin-inline: auto; }
@@ -97,12 +97,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; padding: 14px 0; transition: background .3s, box-shadow .3s, padding .3s; }
 .nav.is-scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); padding: 8px 0; }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand__mark { width: 52px; height: auto; }
-.brand__text { display: flex; flex-direction: column; line-height: .95; font-family: var(--display); color: var(--heading); padding-left: 12px; border-left: 2px solid currentColor; }
-.brand__text strong { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
-.brand__text em { font-style: normal; font-size: 1.05rem; font-weight: 500; }
-.brand--light .brand__text { color: #fff; }
+.brand { display: flex; align-items: center; }
+/* Logo colours are custom properties so each context (nav, footer, dark mode) can restyle the shared <symbol> */
+.nv-logo { display: block; height: 40px; width: auto; aspect-ratio: 1320 / 234;
+  --nv-metal: url(#nvdMetal); --nv-wine: url(#nvdWine); --nv-ink: #1f1b1d; --nv-div: #8c8f97; }
+.nv-metal { fill: var(--nv-metal); }
+.nv-wine { fill: var(--nv-wine); }
+.nv-ink { fill: var(--nv-ink); }
+.nv-div { fill: var(--nv-div); }
+.nav.is-scrolled .nv-logo { height: 34px; }
+.nv-logo { transition: height .3s var(--ease); }
+.brand--light .nv-logo { --nv-metal: url(#nvlMetal); --nv-ink: #ffffff; --nv-div: #c9ccd4; height: 44px; }
+:root[data-theme="dark"] .nav .nv-logo { --nv-metal: url(#nvlMetal); --nv-ink: #ffffff; --nv-div: #6f7894; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav .nv-logo { --nv-metal: url(#nvlMetal); --nv-ink: #ffffff; --nv-div: #6f7894; } }
+@media (max-width: 520px) { .nv-logo, .nav.is-scrolled .nv-logo { height: 30px; } }
 .nav__links { display: flex; gap: 6px; }
 .nav__links a { padding: .5em .95em; border-radius: 999px; font-weight: 600; font-size: .95rem; color: var(--muted); transition: color .2s, background .2s; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--heading); background: var(--surface-2); }
@@ -406,7 +414,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .footer__cols h4 { color: #fff; font-size: .95rem; margin-bottom: 14px; }
 .footer__cols a { display: block; padding: 4px 0; transition: color .2s; }
 .footer__cols a:hover { color: #fff; }
-.footer__slogan { font-family: var(--display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ff7aa6; font-size: 1.05rem; line-height: 1.5; position: relative; padding-bottom: 12px; }
+.footer__slogan { align-self: flex-start; font-family: var(--display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ff7aa6; font-size: 1.05rem; line-height: 1.5; position: relative; padding-bottom: 12px; }
 .footer__slogan::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 50%; background: linear-gradient(90deg, transparent, var(--wine-2)); }
 .footer__base { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 22px; font-size: .82rem; }
 
@@ -429,8 +437,6 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 }
 
 /* ---------- Fixes: logo contrast in dark mode, small-screen eyebrow ---------- */
-:root[data-theme="dark"] .nav .brand__mark path:first-child { fill: #d9dce5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav .brand__mark path:first-child { fill: #d9dce5; } }
 @media (max-width: 520px) {
   .eyebrow { letter-spacing: .14em; font-size: .7rem; }
   .eyebrow i { margin: 0 .25em; }
