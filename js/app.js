@@ -209,6 +209,22 @@
     msg.textContent = "Your email app should open with this enquiry. If it doesn't, write to team@nuvance.in or call +91 87509 41855.";
   });
 
+  /* ---------------- Book a free consultation (Email / WhatsApp / Call) ---------------- */
+  const book = $("#bookDialog");
+  const showStep = (name) => $$(".book__step", book).forEach(st => { st.hidden = st.dataset.step !== name; });
+  const openBook = () => {
+    showStep("choose");
+    if (typeof book.showModal === "function") book.showModal();
+    else location.hash = "#contact"; // very old browsers: fall back to the Contact Us section
+  };
+  $$("[data-book]").forEach(b => b.addEventListener("click", openBook));
+  $$("[data-go]", book).forEach(b => b.addEventListener("click", () => showStep(b.dataset.go)));
+  $("[data-book-close]", book).addEventListener("click", () => book.close());
+  // Click on the dim backdrop closes the dialog
+  book.addEventListener("click", (e) => { if (e.target === book) book.close(); });
+  // WhatsApp opens the chat directly; close the dialog behind it
+  $(".book__opt--wa", book).addEventListener("click", () => setTimeout(() => book.close(), 300));
+
   /* ---------------- Reveal on scroll ---------------- */
   const revObs = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); }

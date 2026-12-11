@@ -442,3 +442,45 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .eyebrow i { margin: 0 .25em; }
   .hero__stage { max-width: 360px; }
 }
+
+/* ---------- Contact Us: grouped contacts ---------- */
+.contact-group { margin-top: 26px; display: grid; gap: 10px; }
+.contact-group__title { display: flex; align-items: center; gap: 10px; font-family: var(--font); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.contact-group__title svg { width: 18px; height: 18px; color: var(--accent); }
+.contact-line {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.contact-line:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.contact-line b { font-family: var(--display); font-size: 1.05rem; color: var(--heading); overflow-wrap: anywhere; }
+.contact-line span { flex: none; font-size: .8rem; font-weight: 600; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+.social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: .92rem; color: #fff; transition: transform .3s var(--ease), filter .3s; }
+.social-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.social-btn svg { width: 18px; height: 18px; }
+.social-btn--wa { background: #1fa855; }
+.social-btn--in { background: #0a66c2; }
+.social-btn--fb { background: #1877f2; }
+
+/* ---------- Book a free consultation (dialog) ---------- */
+.book { border: 0; padding: 0; background: transparent; max-width: min(460px, calc(100% - 32px)); width: 100%; color: var(--text); }
+.book::backdrop { background: rgba(7, 12, 28, .6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.book[open] { animation: bookIn .35s var(--ease); }
+@keyframes bookIn { from { opacity: 0; translate: 0 20px; } }
+.book__card { position: relative; padding: 32px 26px 26px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: center; }
+.book__close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; }
+.book__icon { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--wine-2), var(--wine)); }
+.book__icon svg { width: 28px; height: 28px; }
+.book h2 { font-size: 1.5rem; }
+.book__sub { margin: 8px 0 20px; color: var(--muted); }
+.book__options, .book__list { display: grid; gap: 10px; text-align: left; }
+.book__opt { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--bg); text-align: left; transition: border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+.book__opt:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.book__opt b { display: block; font-family: var(--display); font-size: 1.05rem; color: var(--heading); }
+.book__opt small { color: var(--muted); font-size: .85rem; }
+.book__opt-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--navy), #2b4592); }
+.book__opt-ic svg { width: 22px; height: 22px; }
+.book__opt--wa .book__opt-ic { background: #1fa855; }
+.book__back { margin-top: 16px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.book__step { animation: fadeUp .3s var(--ease); }
