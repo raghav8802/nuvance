@@ -225,6 +225,14 @@
   // WhatsApp opens the chat directly; close the dialog behind it
   $(".book__opt--wa", book).addEventListener("click", () => setTimeout(() => book.close(), 300));
 
+  /* ---------------- WhatsApp button: choose a number ---------------- */
+  const waFab = $("#waFab"), waMenu = $("#waMenu");
+  const setWa = (open) => { waMenu.hidden = !open; waFab.setAttribute("aria-expanded", open); };
+  waFab.addEventListener("click", (e) => { e.stopPropagation(); setWa(waMenu.hidden); });
+  $$("a", waMenu).forEach(a => a.addEventListener("click", () => setWa(false)));
+  document.addEventListener("click", (e) => { if (!waMenu.hidden && !waMenu.contains(e.target)) setWa(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setWa(false); });
+
   /* ---------------- Reveal on scroll ---------------- */
   const revObs = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); }

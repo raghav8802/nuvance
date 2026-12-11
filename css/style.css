@@ -484,3 +484,15 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 .book__opt--wa .book__opt-ic { background: #1fa855; }
 .book__back { margin-top: 16px; font-weight: 600; font-size: .9rem; color: var(--accent); }
 .book__step { animation: fadeUp .3s var(--ease); }
+
+/* ---------- WhatsApp number picker (opens from the green button) ---------- */
+.wa-menu {
+  position: fixed; z-index: 41; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  width: min(280px, calc(100vw - 40px)); padding: 14px; border-radius: 20px; display: grid; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); animation: fadeUp .25s var(--ease);
+}
+.wa-menu__title { font-size: .82rem; font-weight: 700; color: var(--muted); padding: 2px 4px 4px; }
+.wa-menu__item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #1fa855; color: #fff; transition: filter .2s, transform .2s var(--ease); }
+.wa-menu__item:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.wa-menu__item svg { width: 20px; height: 20px; flex: none; }
+.wa-menu__item b { font-family: var(--display); font-size: 1rem; }
